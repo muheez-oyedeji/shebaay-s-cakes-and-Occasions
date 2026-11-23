@@ -226,3 +226,55 @@ body {
 .treats-container.reveal .treat-card:nth-child(3) {
     animation-delay: 1s;
 }
+.menu-intro {
+    text-align: center;
+    padding: 70px 20px;
+}
+.menu-intro h1 {
+    color: #4A3028;
+    font-size: 48px;
+    margin: 15px 0;
+    background-color: #FAF6EF;
+border-radius: 0 50px 0 50px;
+padding: 60px 30px;
+max-width: 1000px;
+margin: 30px auto;
+box-shadow: 0 8px 25px rgba(74, 48, 40, 0.10);
+}
+.menu-intro p {
+    color: #806653;
+    font-size: 17px;
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+.menu-intro .tagline {
+    color: #A77B5A;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+@keyframes menuReveal {
+    from {
+        opacity: 0;
+        translate: 0 25px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+.menu-intro .tagline {
+    animation: menuReveal 0.8s ease both;
+}
+
+.menu-intro h1 {
+    animation: menuReveal 0.8s ease 0.6s both;
+}
+
+.menu-intro p:not(.tagline) {
+    animation: menuReveal 0.8s ease 0.8s both;
+}
+
