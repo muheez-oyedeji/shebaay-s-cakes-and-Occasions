@@ -11,9 +11,9 @@ const observer = new IntersectionObserver((entries) => {
 });
 observer.observe(treatsContainer);
 }
-const productsContainer = document.querySelector(".products-container");
+const productsContainer = document.querySelectorAll(".products-container");
 
-if (productsContainer) {
+if (productsContainer.length > 0) {
 
     const cakeObserver = new IntersectionObserver((entries) => {
 
@@ -33,26 +33,42 @@ if (productsContainer) {
         threshold: 0.2
     });
 
-    cakeObserver.observe(productsContainer);
+    productsContainer.forEach((container) => {
+    cakeObserver.observe(container);
+});
 }
-const descriptions = document.querySelectorAll(".product-card p");
+const categoryHeadings = document.querySelectorAll(".menu-category h2");
 
-descriptions.forEach((paragraph) => {
-
-    const words = paragraph.textContent.split(" ");
-
-    const animatedText = words.map((word) => {
-
-        const letters = word.split("");
-
-        const animatedWord = letters.map((letter) => {
-            return `<span>${letter}</span>`;
+if (categoryHeadings.length > 0) {
+    const headingObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("heading-reveal");
+                headingObserver.unobserve(entry.target);
+            }
         });
-
-        return animatedWord.join("") + " ";
-
+    }, {
+        threshold: 0.5
     });
 
-    paragraph.innerHTML = animatedText.join("");
+    categoryHeadings.forEach((heading) => {
+        headingObserver.observe(heading);
+    });
+}
+const aboutImage = document.querySelector(".about-image");
 
-});
+if (aboutImage) {
+    const aboutObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("reveal");
+                document.querySelector(".about-content")?.classList.add("reveal");
+                aboutObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.3
+    });
+
+    aboutObserver.observe(aboutImage);
+}
